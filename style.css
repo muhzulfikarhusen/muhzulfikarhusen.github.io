@@ -295,7 +295,7 @@ button, input { font: inherit; color: inherit; }
 
 /* ---------- audit pass ---------- */
 /* nav: show where you are (wayfinding) */
-.pillnav a[aria-current="true"] { background: var(--ink); color: #fff; }
+.pillnav a[aria-current="true"] { background: var(--ink); color: #fff; transition: transform 140ms var(--ease-out); } /* fill and text switch together */
 /* press feedback on every link-card */
 .hl, .product { transition: transform 140ms var(--ease-out); }
 .hl:active { transform: scale(0.98); }
