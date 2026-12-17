@@ -118,3 +118,22 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   map.forEach((_, sec) => io.observe(sec));
 })();
+
+// Visit log (Google Sheet). Open the site once with ?nolog to stop logging this browser.
+(() => {
+  const LOG_URL = 'https://script.google.com/macros/s/AKfycbyKNyoHiNFz-m4rpYTZu-v93RDBmBCPNsManKizhEs2bsomhsRqJ_uc20WHI00fCvvLyw/exec';
+  try {
+    if (new URLSearchParams(location.search).has('nolog')) localStorage.setItem('nolog', '1');
+    if (localStorage.getItem('nolog')) return;
+  } catch { /* storage blocked: log as usual */ }
+  if (!LOG_URL || navigator.webdriver || !location.hostname.endsWith('github.io')) return;
+  const ua = navigator.userAgent;
+  const os = (/Android|iPhone|iPad|Windows|Mac OS|Linux/.exec(ua) || ['?'])[0];
+  let asal = '(langsung)';
+  try { asal = new URL(document.referrer).hostname; } catch { /* no referrer */ }
+  const kirim = (aksi) => navigator.sendBeacon?.(LOG_URL, JSON.stringify({
+    aksi, asal, perangkat: `${/Mobi|Android|iPhone|iPad/.test(ua) ? 'HP/tablet' : 'Laptop/PC'}, ${os}`, bahasa: navigator.language,
+  }));
+  kirim('buka');
+  document.querySelectorAll('a[href$=".pdf"]').forEach((a) => a.addEventListener('click', () => kirim('cv')));
+})();
