@@ -6,10 +6,9 @@
   --muted: #5f5f5f;
   --line: #e4e4e4;
 
-  --sand: #f1e6d6;   --sand-ink: #2a1d66;
+  --sand: #f1e6d6;   --sand-ink: var(--navy);
   --blue: #1f45d8;   --blue-ink: #ffffff;
-  --red: #b3261e;    --red-ink: #ffffff;
-  --orange: #a9500f; --orange-ink: #ffffff;
+  --navy: #17244f;   --navy-ink: #ffffff;
   --inkcard: #151515;
 
   --font: "Schibsted Grotesk", system-ui, sans-serif;
@@ -80,8 +79,7 @@ button, input { font: inherit; color: inherit; }
 .card-grey { background: #e9e9e9; }
 .card-sand { background: var(--sand); color: var(--sand-ink); }
 .card-blue { background: var(--blue); color: var(--blue-ink); }
-.card-red { background: var(--red); color: var(--red-ink); }
-.card-orange { background: var(--orange); color: var(--orange-ink); }
+.card-navy { background: var(--navy); color: var(--navy-ink); }
 .card-ink { background: var(--inkcard); color: #fff; }
 
 .card-brand { font-weight: 700; font-size: 0.9375rem; margin-bottom: 1rem; opacity: 0.85; }
@@ -341,8 +339,6 @@ body { font-feature-settings: "ss01"; }
 @media (max-width: 860px) { .hero-name { display: block; } }
 #hydrogen.card-split .card-photo { aspect-ratio: 4 / 4.2; }
 #hydrogen.card-split .card-photo img { object-position: 50% 60%; }
-.card-orange .card-strip { background: rgba(255, 255, 255, 0.16); }
-.card-orange .cta { background: #fff; color: var(--ink); }
 .card-inset-aceh { aspect-ratio: 1; }
 .card-inset-aceh img { object-position: 50% 62%; }
 /* open case study: the pill becomes a panel, not a giant oval */
@@ -354,3 +350,10 @@ body { font-feature-settings: "ss01"; }
 #lab .card-photo { aspect-ratio: 4 / 4.2; } #lab .card-photo img { object-position: 50% 55%; }
 /* online version: two gallery photos */
 @media (min-width: 861px) { #prabumulih .gallery { grid-template-columns: repeat(2, 1fr); } #prabumulih .gallery img { aspect-ratio: 4 / 3; } }
+/* tracking follows size: tighter when large, open when small */
+.hero-title { letter-spacing: -0.04em; }
+.card-title { letter-spacing: -0.032em; }
+.card-title-s { letter-spacing: -0.026em; }
+.hl strong, .paper h3, .product-head strong { letter-spacing: -0.018em; }
+.card-strip strong { letter-spacing: -0.015em; }
+.card-credit, .card-strip span, .steps li, figcaption { letter-spacing: 0.005em; }
