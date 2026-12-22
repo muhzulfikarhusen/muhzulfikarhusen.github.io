@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="ikon-192.png">
 <link rel="apple-touch-icon" href="ikon-180.png">
-<script src="drive.js?v=2"></script>
+<script src="drive.js?v=3"></script>
 <script src="https://accounts.google.com/gsi/client" async onload="window.jurnalGis&&jurnalGis()"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap">
 <style>
@@ -87,10 +87,11 @@ select.pill{min-height:36px;margin-top:4px;padding:4px 6px;cursor:pointer}select
 @media(min-width:701px){.row .act{grid-column:2/4}}
 #masuk{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:24px}#masuk[hidden]{display:none}
 #masuk div{max-width:360px;text-align:center}#masuk h2{font-size:28px;margin:0 0 8px}#masuk p{color:var(--sub);margin:0 0 20px}#masukErr{color:var(--t);min-height:1.5em;margin-top:14px!important}
-#pasang{grid-column:1/-1;margin:14px 8px 0}#pasang p{margin:0;font-size:14px;color:var(--sub)}#pasangBtn{width:100%}
+.pasang{grid-column:1/-1;margin:14px 8px 0}.pasang p{margin:8px 0 0;font-size:14px;color:var(--sub)}.pasangBtn{width:100%}#masuk .pasang{margin:28px 0 0}nav .pasang:not(:has(.pasangBtn:not([hidden]))){display:none}#masuk .pasang p{margin:8px 0 0}
+.keluar{grid-column:1/-1;margin:14px 8px 0;background:none;border:0;color:var(--sub);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;min-height:44px;text-align:left}.keluar[hidden]{display:none}
 </style></head><body>
-<div id="masuk" hidden><div><h2>Jurnal</h2><p>Masuk dengan akun Google yang dipakai Taka di laptop.</p><button class="main" id="masukBtn" disabled>Masuk dengan Google</button><p id="masukErr" role="alert"></p></div></div>
-<div id="app"><nav aria-label="Daftar catatan"><h1>Jurnal</h1><div id="list"></div><button id="new" class="main" disabled>+ Catatan baru</button><label class="tema">Tema <select id="theme"><option value="">Ikuti perangkat</option><option value="light">Terang</option><option value="dark">Gelap</option></select></label><div id="pasang" hidden><button class="main" id="pasangBtn" hidden>Pasang di HP</button><p id="pasangInfo"></p></div></nav>
+<div id="masuk" hidden><div><h2>Jurnal</h2><p>Masuk dengan akun Google yang dipakai Taka di laptop.</p><button class="main" id="masukBtn" disabled>Masuk dengan Google</button><p id="masukErr" role="alert"></p><div class="pasang" hidden><button class="main pasangBtn" hidden>Pasang di HP dulu</button><p class="pasangInfo"></p></div></div></div>
+<div id="app"><nav aria-label="Daftar catatan"><h1>Jurnal</h1><div id="list"></div><button id="new" class="main" disabled>+ Catatan baru</button><label class="tema">Tema <select id="theme"><option value="">Ikuti perangkat</option><option value="light">Terang</option><option value="dark">Gelap</option></select></label><div class="pasang" hidden><button class="main pasangBtn" hidden>Pasang di HP</button><p class="pasangInfo"></p></div><button id="keluar" class="keluar" hidden>Keluar dari Google</button></nav>
 <main id="main"><div class="empty"><h2>Memuat catatan</h2><p id="load">Sebentar, data sedang diambil.</p></div></main></div>
 <div id="toast" role="status" hidden><span></span><button id="undo">Urungkan</button></div>
 <script>{
@@ -106,8 +107,13 @@ try{const s=JSON.parse(sessionStorage.getItem("kunci")||"null");if(s&&s.until>Da
 function gis(){if(tc||!window.google||!google.accounts)return;tc=google.accounts.oauth2.initTokenClient({client_id:CLIENT,scope:"https://www.googleapis.com/auth/drive.file",callback:r=>{
 if(!r.access_token||!google.accounts.oauth2.hasGrantedAllScopes(r,"https://www.googleapis.com/auth/drive.file")){gateErr.textContent=r.error?"Belum masuk. Coba lagi.":"Centang juga izin Google Drive, lalu coba lagi.";return}
 tok=r.access_token;until=Date.now()+(r.expires_in-120)*1000;try{sessionStorage.setItem("kunci",JSON.stringify({tok,until}));localStorage.setItem("pernah","1")}catch(e){}
-gate.hidden=true;gateErr.textContent="";waiting.splice(0).forEach(f=>f())}});gateBtn.disabled=false}
+gate.hidden=true;out.hidden=false;gateErr.textContent="";waiting.splice(0).forEach(f=>f())}});gateBtn.disabled=false}
 window.jurnalGis=gis;gis();
+// Keluar: kunci dicabut di Google dan dihapus dari HP ini; catatan di Drive tetap ada
+const out=document.getElementById("keluar");out.hidden=!tok;let sure=0;
+out.onclick=()=>{if(Date.now()-sure>4000){sure=Date.now();out.textContent="Ketuk lagi untuk keluar";setTimeout(()=>{out.textContent="Keluar dari Google"},4000);return}
+const t=tok;tok=null;until=0;try{sessionStorage.removeItem("kunci");localStorage.removeItem("pernah")}catch(e){}
+const done=()=>location.reload();if(t&&window.google&&google.accounts)google.accounts.oauth2.revoke(t,done);else done()};
 gateBtn.onclick=()=>{gateErr.textContent="";tc.requestAccessToken({prompt:localStorage.getItem("pernah")?"":"consent"})};
 // kunci Google berlaku 1 jam; sesudahnya satu ketukan "Masuk" lagi
 function token(){if(tok&&Date.now()<until)return Promise.resolve(tok);gate.hidden=false;return new Promise(ok=>waiting.push(()=>ok(tok)))}
@@ -124,12 +130,13 @@ addEventListener("focus",refresh);document.addEventListener("visibilitychange",(
 window.claude={use:async()=>db};
 const mediaOf=gid=>{for(const job in cache){const m=(cache[job].media||[]).find(x=>x.id===gid);if(m)return{job,media:m}}};
 window.gambar={simpan:async(id,d)=>{drive.keep(id,d)},ambil:ids=>drive.pictures(ids,mediaOf).catch(relog)};
-{const box=document.getElementById("pasang"),btn=document.getElementById("pasangBtn"),info=document.getElementById("pasangInfo");let ev=null;
+{const box=document.querySelectorAll(".pasang"),btn=document.querySelectorAll(".pasangBtn"),info=document.querySelectorAll(".pasangInfo");let ev=null;
+const show=(b,t)=>{box.forEach(x=>x.hidden=!b);btn.forEach(x=>x.hidden=!ev);info.forEach(x=>x.textContent=t||"")};
 const solo=matchMedia("(display-mode: standalone)").matches||navigator.standalone,ios=/iPhone|iPad|iPod/.test(navigator.userAgent),hp=/Android|iPhone|iPad|iPod/.test(navigator.userAgent);
-addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;box.hidden=false;btn.hidden=false;info.textContent=""});
-btn.onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;box.hidden=true};
-addEventListener("appinstalled",()=>{box.hidden=true});
-setTimeout(()=>{if(solo||ev||!hp)return;box.hidden=false;info.textContent=ios?"Untuk memasang: buka link ini di Safari, ketuk tombol Bagikan, lalu Tambahkan ke Layar Utama.":"Untuk memasang: buka link ini di aplikasi Chrome (bukan dari dalam WhatsApp atau Instagram), lalu menu ⋮ → Instal aplikasi."},2500)}
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;show(true)});
+btn.forEach(b=>b.onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;show(false)});
+addEventListener("appinstalled",()=>show(false));
+setTimeout(()=>{if(solo||ev||!hp)return;show(true,ios?"Untuk memasang: buka link ini di Safari, ketuk tombol Bagikan, lalu Tambahkan ke Layar Utama.":"Untuk memasang: buka link ini di aplikasi Chrome (bukan dari dalam WhatsApp atau Instagram), lalu menu ⋮ → Instal aplikasi.")},2500)}
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 }</script>
 <input id="file" type="file" accept="image/*" multiple hidden>

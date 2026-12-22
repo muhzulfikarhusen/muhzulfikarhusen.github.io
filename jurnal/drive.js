@@ -25,6 +25,7 @@
     let rootId = null;
     const notes = {}; // id catatan → { folder, file (id catatan.json), md5, path: {jalur relatif → id file} }
     const pending = {}; // id gambar → dataURL yang belum diunggah
+    const seen = {}; // id file catatan.json → {md5, v}: yang tidak berubah tidak diunduh ulang
     const known = {}; // id gambar → {file, rev}: halaman tidak tahu nama file yang dipilih di sini, jadi diingat
 
     async function req(method, url, body, type) {
@@ -95,7 +96,11 @@
       await Promise.all(Object.values(dirs).filter(d => d.folder && d.files[NOTE]).map(async d => {
         const f = d.files[NOTE];
         let v;
-        try { v = await (await req("GET", `${API}/${f.id}?alt=media`)).json(); } catch (e) { if (e.login) throw e; return; }
+        if (seen[f.id] && seen[f.id].md5 === f.md5Checksum) v = structuredClone(seen[f.id].v);
+        else {
+          try { v = await (await req("GET", `${API}/${f.id}?alt=media`)).json(); } catch (e) { if (e.login) throw e; return; }
+          seen[f.id] = { md5: f.md5Checksum, v: structuredClone(v) };
+        }
         if (!v || typeof v !== "object" || !validId(v.id)) return;
         for (const m of v.media || []) if (m && m.id && m.file) known[m.id] = { file: m.file, rev: m.rev };
         notes[v.id] = { folder: d.folder, file: f.id, md5: f.md5Checksum, files: Object.fromEntries(Object.entries(d.files).map(([k, x]) => [k, x.id])), name: v.name };
