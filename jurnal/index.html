@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Jurnal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3d5875">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jurnal">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon-192.png">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<script src="drive.js?v=1"></script>
+<script src="https://accounts.google.com/gsi/client" async onload="window.jurnalGis&&jurnalGis()"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131316);--ink:light-dark(#24364b,#f5f5f7);--sub:light-dark(#56616e,#9e9eab);--line:light-dark(#d3d9de,#2c2c31);--field:light-dark(#8a96a3,#6e6e78);--edge:light-dark(#7f8c99,#6e6e78);--mk:light-dark(#fff,#131316);--side:light-dark(#edeff1,#18181c);--on:light-dark(#fff,#27272c);--head:light-dark(#3d5875,#2b4058);
+--b:light-dark(#c9d0d6,#4a5866);--p:light-dark(#3d5875,#86a9cc);--s:light-dark(#2f6b4f,#71b894);--t:light-dark(#6e4163,#c48fb6);
+--bb:light-dark(#eceef0,#2c3743);--bp:light-dark(#dae2e8,#2a3f55);--bs:light-dark(#ddebe3,#234236);--bt:light-dark(#ede1ea,#46303f);
+--fb:light-dark(#56616e,#c3ccd5);--fp:light-dark(#2f4a66,#c5dbf0);--fs:light-dark(#2a6047,#b5e2cb);--ft:light-dark(#6e4163,#ecc8e1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;border-radius:8px;background:none;padding:0 14px}
+:focus-visible{outline:2px solid var(--p);outline-offset:1px}
+input,textarea,select{border:1px solid transparent;border-radius:6px;background:none;padding:7px 8px;width:100%}
+textarea{display:block;resize:none;field-sizing:content;overflow:hidden}
+main input:hover,main textarea:hover{border-color:var(--field)}
+::placeholder{color:var(--sub);opacity:1}
+#app{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100%}
+nav{background:var(--side);padding:24px 16px}
+nav h1{font-size:21px;line-height:1.1;margin:0 8px 18px;font-weight:800}
+#list{display:grid;gap:4px}
+#list button{text-align:left;padding:10px 12px;display:grid;gap:7px;overflow-wrap:anywhere}
+#list button[aria-current=true]{background:var(--on);font-weight:600}
+.main{background:var(--head);color:#fff;font-weight:600}
+#new{width:100%;margin-top:14px}
+.tema{display:flex;align-items:center;gap:8px;margin:14px 8px 0;font-size:14px;color:var(--sub)}.tema select{width:auto;min-height:36px;border-color:var(--field);color:var(--ink)}
+main{padding:28px clamp(16px,4vw,56px) 80px;max-width:1280px;width:100%}
+.top{display:flex;gap:8px;align-items:flex-start}
+#name{font-size:clamp(28px,4vw,38px);font-weight:800;line-height:1.1;letter-spacing:-.02em;margin-left:-8px}
+.quiet{color:var(--sub);flex:none}.quiet:hover{background:var(--bb)}
+#save{min-height:24px;font-size:14px;color:var(--sub);margin:2px 0 14px}
+#save button{text-decoration:underline;color:var(--ink)}
+.sum{display:grid;grid-template-columns:repeat(2,1fr);background:var(--head);color:#fff;border-radius:10px;padding:14px 18px;gap:14px}
+.sum b{font-size:14px;font-weight:400;display:block}.day{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--sub);margin-bottom:4px}.day input{width:auto;min-height:36px;color:var(--ink)}.day:has(input:hover) input{border-color:var(--line)}
+.sum input{padding:4px 0;min-height:44px;color-scheme:dark}.sum .v{min-height:44px;display:flex;align-items:center}
+.sum .boxes{background:var(--bg);padding:6px;border-radius:6px}
+.boxes{display:flex;flex-wrap:wrap;gap:4px}.boxes i{width:18px;height:16px;border-radius:3px;background:var(--c);position:relative;overflow:hidden}.boxes [data-s=b]{box-shadow:inset 0 0 0 1px var(--edge)}.boxes [data-s=s]::after,.boxes [data-s=t]::after{content:"";position:absolute;inset:0}.boxes [data-s=s]::after{background:var(--mk);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 16'%3E%3Cpath d='M4.3 8.3 7.7 11.5 13.9 4.5' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}.boxes [data-s=t]::after{background:repeating-linear-gradient(135deg,transparent 0 4px,var(--mk) 4px 5.5px);opacity:.75}
+.sum .pill{color-scheme:light}
+h2{font-size:19px;font-weight:800;margin:34px 0 8px}
+.row{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1fr) 138px 130px;gap:4px 10px;align-items:start;border-bottom:1px solid var(--line);padding:8px 0}
+.row.hd{color:var(--sub);font-size:14px;padding:4px 0}.row.hd span:nth-child(2),.row.hd span:nth-child(3){padding-left:9px}
+.no{padding-top:8px;color:var(--sub);font-variant-numeric:tabular-nums}
+.nm{display:flex}.nm textarea{font-weight:600}.nm button{padding:0 12px;flex:none}
+.ed{border:1px solid transparent;border-radius:6px;padding:7px 8px;white-space:pre-wrap;overflow-wrap:anywhere;counter-reset:n;min-height:40px;position:relative;cursor:text}
+.ed:hover,.dt{border-color:var(--field)}.ed>div{position:relative}.ed>[data-k=""]{counter-reset:n}
+.ed>[data-k=n]{counter-increment:n;padding-left:26px}.ed>[data-k=s]{padding-left:42px}
+.ed>[data-k=n]::before{content:counter(n)".";position:absolute;left:0}.ed>[data-k=s]::before{content:"•";position:absolute;left:28px}
+.ed:has(>[data-k=""]:only-child>br:only-child)::after{content:attr(data-ph);color:var(--sub);position:absolute;inset:7px 8px auto;pointer-events:none}
+.add .ed{flex:1}.ed.box:has(>[data-k=""]:only-child>br:only-child)::after{inset:10px 12px auto}
+#tb{position:fixed;z-index:5;display:flex;background:#24364b;color:#fff;border-radius:8px;padding:2px}#tb[hidden]{display:none}#tb button{min-height:40px;padding:0 12px;font-size:15px;border-radius:6px}#tb [aria-pressed=true]{background:#fff;color:#24364b}#tb :disabled{opacity:.45;cursor:default}
+.act{display:flex;flex-wrap:wrap}
+.seg{display:flex}.seg button{width:32px;padding:0;display:grid;place-items:center;border-radius:4px}
+.seg i{width:28px;height:18px;border-radius:3px;box-shadow:inset 0 0 0 1px var(--edge)}.seg .f i{background:var(--c)}
+.pill{border-radius:6px;padding:4px 10px;font-weight:600;font-size:15px;background:var(--k);color:var(--f);display:inline-block}
+select.pill{min-height:36px;margin-top:4px;padding:4px 6px;cursor:pointer}select option{background:var(--bg);color:var(--ink)}
+[data-s=b]{--c:var(--b);--k:var(--bb);--f:var(--fb)}[data-s=p]{--c:var(--p);--k:var(--bp);--f:var(--fp)}
+[data-s=s]{--c:var(--s);--k:var(--bs);--f:var(--fs)}[data-s=t]{--c:var(--t);--k:var(--bt);--f:var(--ft)}
+.note{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:8px;border-bottom:1px solid var(--line);padding:6px 0}
+.note time{padding-top:8px;color:var(--sub);font-size:15px}
+.add{display:flex;gap:8px;align-items:end;margin-top:10px}.add button{flex:none}
+.box{border-color:var(--field)!important;min-height:44px;padding:10px 12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.two .ed{min-height:92px}
+#media{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}#media:empty{display:none}
+.thumb{padding:0;height:130px;border:1px solid var(--line);overflow:hidden;background:var(--bb);color:var(--fb);font-size:14px}.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+#pad{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--side);color:var(--ink)}#pad[open]{display:flex;flex-direction:column}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:8px 12px}.tools [aria-pressed=true]{background:var(--on);box-shadow:inset 0 0 0 2px var(--p)}.tools i{display:block;width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 2px #fff}.tools [data-c]{padding:0 11px}[data-c="#1d2733"] i{background:#1d2733}[data-c="#2f5f9e"] i{background:#2f5f9e}[data-c="#2f6b4f"] i{background:#2f6b4f}[data-c="#8a3f78"] i{background:#8a3f78}.tools label{display:flex;align-items:center;gap:6px}.tools input{width:100px;padding:0;accent-color:var(--p)}#padmsg{flex:1;font-size:14px;text-align:right}
+#paper{flex:1;min-height:0;margin:0 12px 12px;position:relative}#paper canvas{position:absolute;left:50%;top:0;translate:-50%}#ink{touch-action:none;cursor:crosshair}
+.empty{padding:12vh 0;max-width:34em}.empty h2{font-size:32px;line-height:1.1;margin:0 0 10px}
+#toast{position:fixed;left:50%;bottom:20px;translate:-50%;background:#24364b;color:#fff;border-radius:10px;padding:4px 6px 4px 18px;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 32px)}
+#toast[hidden]{display:none}#toast button{text-decoration:underline;font-weight:600}
+@media(max-width:1000px){#app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}nav{padding:16px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}nav h1{margin:0}.tema{grid-column:1/-1;margin:0}#new{width:auto;margin:0}#list{grid-column:1/-1;display:flex;overflow-x:auto;padding:3px}#list button{flex:0 0 auto;max-width:230px}#list:empty{display:none}}
+@media(max-width:700px){.row{grid-template-columns:30px minmax(0,1fr) 124px}.row.hd{display:none}.row .nm,.row .dt,.row .act{grid-column:2/-1}.row .seg{grid-column:2;grid-row:auto}.note{grid-template-columns:minmax(0,1fr) auto}.note time{grid-column:1/-1;padding:0 8px}}
+@media(max-width:620px){.sum{grid-template-columns:1fr 1fr}.two{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:701px){.row .act{grid-column:2/4}}
+#masuk{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:24px}#masuk[hidden]{display:none}
+#masuk div{max-width:360px;text-align:center}#masuk h2{font-size:28px;margin:0 0 8px}#masuk p{color:var(--sub);margin:0 0 20px}#masukErr{color:var(--t);min-height:1.5em;margin-top:14px!important}
+</style></head><body>
+<div id="masuk" hidden><div><h2>Jurnal</h2><p>Masuk dengan akun Google yang dipakai Taka di laptop.</p><button class="main" id="masukBtn" disabled>Masuk dengan Google</button><p id="masukErr" role="alert"></p></div></div>
+<div id="app"><nav aria-label="Daftar catatan"><h1>Jurnal</h1><div id="list"></div><button id="new" class="main" disabled>+ Catatan baru</button><label class="tema">Tema <select id="theme"><option value="">Ikuti perangkat</option><option value="light">Terang</option><option value="dark">Gelap</option></select></label></nav>
+<main id="main"><div class="empty"><h2>Memuat catatan</h2><p id="load">Sebentar, data sedang diambil.</p></div></main></div>
+<div id="toast" role="status" hidden><span></span><button id="undo">Urungkan</button></div>
+<script>{
+// tema: terang / gelap / ikuti perangkat, diingat di HP atau laptop ini saja
+const th=document.getElementById("theme"),setTh=v=>{if(v)document.documentElement.dataset.theme=v;else delete document.documentElement.dataset.theme};
+try{th.value=localStorage.getItem("tema")||""}catch(e){}setTh(th.value);
+th.onchange=()=>{setTh(th.value);try{localStorage.setItem("tema",th.value)}catch(e){}};
+// Penghubung ke Google Drive (drive.js): folder 000. Assistant/Jurnal yang sama dengan Taka di laptop.
+const CLIENT="1097760921698-qrq55jn3u3ufkrnol7o4buv2389htcbi.apps.googleusercontent.com";
+const gate=document.getElementById("masuk"),gateBtn=document.getElementById("masukBtn"),gateErr=document.getElementById("masukErr");
+let tok=null,until=0,tc=null,waiting=[];
+try{const s=JSON.parse(sessionStorage.getItem("kunci")||"null");if(s&&s.until>Date.now()){tok=s.tok;until=s.until}}catch(e){}
+function gis(){if(tc||!window.google||!google.accounts)return;tc=google.accounts.oauth2.initTokenClient({client_id:CLIENT,scope:"https://www.googleapis.com/auth/drive.file",callback:r=>{
+if(!r.access_token||!google.accounts.oauth2.hasGrantedAllScopes(r,"https://www.googleapis.com/auth/drive.file")){gateErr.textContent=r.error?"Belum masuk. Coba lagi.":"Centang juga izin Google Drive, lalu coba lagi.";return}
+tok=r.access_token;until=Date.now()+(r.expires_in-120)*1000;try{sessionStorage.setItem("kunci",JSON.stringify({tok,until}));localStorage.setItem("pernah","1")}catch(e){}
+gate.hidden=true;gateErr.textContent="";waiting.splice(0).forEach(f=>f())}});gateBtn.disabled=false}
+window.jurnalGis=gis;gis();
+gateBtn.onclick=()=>{gateErr.textContent="";tc.requestAccessToken({prompt:localStorage.getItem("pernah")?"":"consent"})};
+// kunci Google berlaku 1 jam; sesudahnya satu ketukan "Masuk" lagi
+function token(){if(tok&&Date.now()<until)return Promise.resolve(tok);gate.hidden=false;return new Promise(ok=>waiting.push(()=>ok(tok)))}
+const drive=JurnalDrive.create({token});
+const cache={};let send=null,writes=0,seq=0,loading=false;
+const relog=e=>{if(e&&e.login){tok=null;until=0;try{sessionStorage.removeItem("kunci")}catch(x){}}throw e};
+async function load(){if(!send||loading||writes)return;loading=true;const n=seq;
+try{const docs=await drive.load().catch(relog);if(n!==seq)return;for(const k in cache)delete cache[k];for(const x of docs)cache[x.id]=x.data;send({metadata:{fromCache:false},docs:docs.map(x=>({id:x.id,data:()=>x.data}))});return true}finally{loading=false}}
+async function write(f){writes++;seq++;try{return await f().catch(relog)}finally{writes--;seq++}}
+const refresh=()=>load().catch(()=>{});
+const doc=p=>{const id=p.split("/")[1];return{set:d=>write(async()=>{const r=await drive.save(id,d);cache[id]={...d,media:r.media||d.media};if(r.copy)setTimeout(refresh,50)}),delete:()=>write(async()=>{await drive.remove(id);delete cache[id]})}};
+const db={doc,collection:()=>({onSnapshot(f,err){send=f;load().catch(err);
+addEventListener("focus",refresh);document.addEventListener("visibilitychange",()=>document.hidden||refresh());setInterval(()=>document.hidden||refresh(),60000)}})};
+window.claude={use:async()=>db};
+const mediaOf=gid=>{for(const job in cache){const m=(cache[job].media||[]).find(x=>x.id===gid);if(m)return{job,media:m}}};
+window.gambar={simpan:async(id,d)=>{drive.keep(id,d)},ambil:ids=>drive.pictures(ids,mediaOf).catch(relog)};
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+}</script>
+<input id="file" type="file" accept="image/*" multiple hidden>
+<dialog id="pad" aria-label="Tulis tangan"><div class="tools"><button data-c="#1d2733" aria-pressed="true" aria-label="Pena hitam"><i></i></button><button data-c="#2f5f9e" aria-pressed="false" aria-label="Pena biru"><i></i></button><button data-c="#2f6b4f" aria-pressed="false" aria-label="Pena hijau"><i></i></button><button data-c="#8a3f78" aria-pressed="false" aria-label="Pena ungu"><i></i></button><button id="padera" aria-pressed="false">Penghapus</button><label>Tebal<input id="padw" type="range" min="1" max="12" value="3"></label><button id="padundo">Urungkan</button><span id="padmsg" role="status"></span><button id="paddel">Hapus gambar</button><button id="padcancel">Tutup</button><button id="padsave" class="main">Simpan</button></div><div id="paper"><canvas id="bg"></canvas><canvas id="ink" aria-label="Kertas untuk menulis"></canvas></div></dialog>
+<div id="tb" role="toolbar" aria-label="Gaya poin" hidden><button data-kind="n">1. Nomor</button><button data-kind="s">• Sub</button><button data-kind="">Biasa</button></div>
+<script>{
+const $=q=>document.querySelector(q),L={b:"Belum",p:"Proses",s:"Selesai",t:"Tertahan"},MAX=4;
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const today=()=>{const d=new Date();return [d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,"0")).join("-")};
+const nice=d=>{const x=new Date(d+"T00:00");return isNaN(x)?"":x.toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"})};
+// Status tugas berasal dari kotak progres; status pekerjaan berasal dari semua tugasnya.
+const stepS=s=>s.held?"t":s.level>=MAX?"s":s.level>0?"p":"b";
+const jobS=j=>{const a=(j.steps||[]).map(stepS),left=a.filter(x=>x!=="s");return !a.length||a.every(x=>x==="b")?"b":!left.length?"s":left.every(x=>x==="t")?"t":"p"};
+window.__logic={stepS,jobS};
+let db=null,ready=false,jobs={},cur=null,open=null,undo=null,tt;const dirty=new Set,busy=new Set,timers={};let failed=false,stale=false;
+
+const boxes=j=>`<span class="boxes" role="img" aria-label="${esc((j.steps||[]).map(s=>L[stepS(s)]).join(", ")||"Belum ada tugas")}">${(j.steps||[]).map(s=>`<i data-s="${stepS(s)}"></i>`).join("")}</span>`;
+const sorted=()=>Object.values(jobs).sort((a,b)=>(b.created||0)-(a.created||0));
+function drawList(){$("#list").innerHTML=sorted().map(j=>`<button data-job="${esc(j.id)}" aria-current="${j.id===cur}"><span>${esc(j.name||"Tanpa nama")}</span>${boxes(j)}</button>`).join("")}
+function saveText(){const e=$("#save");if(!e)return;if(failed)e.innerHTML='Belum tersimpan. <button data-a="retry">Coba lagi</button>';else e.textContent=dirty.size||busy.size?"Menyimpan":"Tersimpan"}
+// Editor poin. Disimpan sebagai teks: "1. utama", "   • sub", atau baris biasa. Poin lama "• " dibaca sebagai poin utama.
+const parse=v=>String(v??"").split("\n").map(l=>{let m;return(m=l.match(/^\d{1,3}[.)](?:\s(.*)|$)/))?{k:"n",t:m[1]||""}:(m=l.match(/^\s+[•-]\s?(.*)$/))?{k:"s",t:m[1]}:(m=l.match(/^•\s?(.*)$/))?{k:"n",t:m[1]}:{k:"",t:l}});
+const format=a=>{if(!a.some(l=>l.t.trim()))return"";let n=0;return a.map(l=>l.k==="n"?`${++n}. ${l.t}`:l.k==="s"?`   • ${l.t}`:(n=0,l.t)).join("\n").trimEnd()};
+const linesHtml=a=>a.map(l=>`<div data-k="${l.k}">${esc(l.t)||"<br>"}</div>`).join("");
+const edHtml=(v,attr,label,ph)=>`<div ${/class=/.test(attr)?"":'class="ed dt"'} contenteditable="true" role="textbox" aria-multiline="true" aria-label="${label}" data-ph="${ph}" ${attr}>${linesHtml(parse(v))}</div>`;
+const read=ed=>{const a=[...ed.childNodes].map(n=>({k:n.dataset?.k||"",t:n.textContent.replace(/\n/g,"")}));return a.length?a:[{k:"",t:""}]};
+const val=ed=>format(read(ed));
+function caret(ed){const s=getSelection();if(!s.rangeCount||!ed.contains(s.anchorNode))return null;const r=s.getRangeAt(0),at=(n,o)=>{if(n===ed)return o<ed.childNodes.length?[o,0]:[Math.max(0,ed.childNodes.length-1),ed.lastChild?.textContent.length||0];let d=n;while(d.parentNode!==ed)d=d.parentNode;const q=document.createRange();q.setStart(d,0);q.setEnd(n,o);return[[...ed.childNodes].indexOf(d),q.toString().length]};return{a:at(r.startContainer,r.startOffset),b:at(r.endContainer,r.endOffset)}}
+function put(ed,a,c){ed.innerHTML=linesHtml(a);const at=([i,o])=>{const d=ed.childNodes[Math.min(i,a.length-1)],t=d.firstChild;return t.nodeType===3?[t,Math.min(o,t.length)]:[d,0]};if(c)getSelection().setBaseAndExtent(...at(c.a),...at(c.b||c.a))}
+const one=(i,o)=>({a:[i,o],b:[i,o]}),canSub=(a,i)=>i>0&&a[i-1].k!=="";
+function fix(a){a.forEach((l,i)=>{if(l.k==="s"&&!canSub(a,i))l.k="n"});return a}
+function commit(ed,a,c){put(ed,fix(a),c);ed.dispatchEvent(new Event("input",{bubbles:true}))}
+function setKind(ed,k){const c=caret(ed);if(!c)return;const a=read(ed),s=a.slice(c.a[0],c.b[0]+1);if(k!=="s"&&s.every(l=>l.k===k))k="";s.forEach(l=>l.k=k);commit(ed,a,c)}
+function insert(ed,text){const c=caret(ed);if(!c)return;const a=read(ed),[i,o]=c.a,[j,p]=c.b,tail=a[j].t.slice(p),add=parse(text.replace(/\r/g,"").replace(/\t/g," ")),first=add[0],cur=a[i];
+const mid=add.map((l,x)=>x?l:{k:cur.t.slice(0,o)?cur.k:first.k||cur.k,t:cur.t.slice(0,o)+first.t}),last=mid[mid.length-1],end=last.t.length;last.t+=tail;a.splice(i,j-i+1,...mid);commit(ed,a,one(i+mid.length-1,end))}
+function enter(ed){const c=caret(ed);if(!c)return;const a=read(ed),[i,o]=c.a,[j,p]=c.b,l=a[i];if(i===j&&l.k&&!l.t.trim()){l.k=l.k==="s"?"n":"";return commit(ed,a,one(i,0))}
+a.splice(i,j-i+1,{k:l.k,t:l.t.slice(0,o)},{k:l.k,t:a[j].t.slice(p)});commit(ed,a,one(i+1,0))}
+const hist=new WeakMap;
+function remember(ed,old){const h=hist.get(ed)||{u:[],r:[],t:0,now:old};hist.set(ed,h);return h}
+function edited(ed,e){if(e.isComposing)return;const c=caret(ed);let a=read(ed),redo=[...ed.childNodes].some(d=>d.nodeName!=="DIV"||d.dataset.k===undefined||[...d.childNodes].some(n=>n.nodeType!==3&&n.nodeName!=="BR"))||!ed.firstChild,at=c;
+if(c&&c.a[0]===c.b[0]){const l=a[c.a[0]],m=l?.t.slice(0,c.a[1]).match(/^(?:(\d{1,3}[.)])|[-*•])\s$/);if(m){l.k=m[1]||!canSub(a,c.a[0])?"n":"s";l.t=l.t.slice(m[0].length);at=one(c.a[0],0);redo=true}}
+const b=JSON.stringify(a);fix(a);if(redo||JSON.stringify(a)!==b)put(ed,a,at);
+const h=hist.get(ed);if(h&&!h.skip){const s={a:read(ed),c:caret(ed)};if(Date.now()-h.t>500||e.type!=="input"||!e.inputType)h.u.push(h.now);h.t=Date.now();h.now=s;h.r=[]}bar(ed)}
+function travel(ed,from,to){const h=hist.get(ed),s=h?.[from].pop();if(!s)return;h[to].push(h.now);h.now=s;h.skip=true;commit(ed,structuredClone(s.a),s.c);h.skip=false;h.t=0}
+const tb=$("#tb");
+function bar(ed){if(document.activeElement!==ed){tb.hidden=true;return}const c=caret(ed),a=read(ed),i=c?c.a[0]:0,k=a[i]?.k;tb.hidden=false;for(const b of tb.children)b.setAttribute("aria-pressed",b.dataset.kind===k);tb.children[1].disabled=!canSub(a,i);
+const r=ed.getBoundingClientRect(),H=tb.offsetHeight;tb.style.left=Math.max(8,Math.min(r.left,innerWidth-tb.offsetWidth-8))+"px";tb.style.top=(r.top>H+10?r.top-H-4:r.bottom+4)+"px"}
+const host=e=>e.target.closest?.(".ed");
+tb.addEventListener("pointerdown",e=>e.preventDefault());tb.addEventListener("mousedown",e=>e.preventDefault());
+tb.addEventListener("click",e=>{const b=e.target.closest("button"),ed=document.activeElement;if(b&&ed.matches(".ed"))setKind(ed,b.dataset.kind)});
+document.addEventListener("focusin",e=>{const ed=host(e);if(ed){remember(ed,{a:read(ed),c:one(0,0)});setTimeout(()=>bar(ed),0)}else tb.hidden=true});
+document.addEventListener("focusout",e=>{if(host(e))tb.hidden=true});
+document.addEventListener("selectionchange",()=>{const ed=document.activeElement;if(ed?.matches(".ed"))bar(ed)});
+for(const x of["scroll","resize"])addEventListener(x,()=>{const ed=document.activeElement;if(ed?.matches(".ed"))bar(ed)},{passive:true,capture:true});
+document.addEventListener("beforeinput",e=>{const ed=host(e);if(!ed)return;
+if(e.inputType==="insertParagraph"||e.inputType==="insertLineBreak"){e.preventDefault();return enter(ed)}
+if(/^format/.test(e.inputType))return e.preventDefault();
+if(e.inputType==="deleteContentBackward"){const c=caret(ed),a=read(ed),l=c&&a[c.a[0]];if(l?.k&&c.a[1]===0&&c.b[0]===c.a[0]&&c.b[1]===0){e.preventDefault();l.k=l.k==="s"?"n":"";commit(ed,a,c)}}});
+for(const x of["paste","drop"])document.addEventListener(x,e=>{const ed=host(e);if(!ed)return;e.preventDefault();if(x==="paste")insert(ed,e.clipboardData.getData("text/plain"))});
+document.addEventListener("compositionend",e=>{const ed=host(e);if(ed)setTimeout(()=>ed.dispatchEvent(new Event("input",{bubbles:true})),0)});
+document.addEventListener("keydown",e=>{const ed=host(e);if(!ed||e.isComposing)return;const z=(e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase();
+if(z==="z"||z==="y"){e.preventDefault();return z==="y"||e.shiftKey?travel(ed,"r","u"):travel(ed,"u","r")}
+if(e.key!=="Tab")return;const c=caret(ed),a=read(ed),i=c?.a[0],k=a[i]?.k;if(!e.shiftKey&&k==="n"&&canSub(a,i)){e.preventDefault();setKind(ed,"s")}else if(e.shiftKey&&k==="s"){e.preventDefault();setKind(ed,"n")}});
+const segHtml=s=>[1,2,3,4].map(n=>`<button data-a="level" data-n="${n}" class="${n<=s.level?"f":""}" aria-label="Progres tahap ${n} dari ${MAX}" aria-pressed="${n<=s.level}"><i></i></button>`).join("");
+function rowHtml(s,i,n){const k=stepS(s);return `<div class="row" data-step="${esc(s.id)}" data-s="${k}"><span class="no">${i+1}</span>
+<div class="nm"><textarea rows="1" data-f="name" aria-label="Nama tugas ${i+1}" placeholder="Nama tugas">${esc(s.name)}</textarea><button data-a="menu" class="quiet" aria-label="Pilihan tugas ${i+1}" aria-expanded="${open===s.id}">⋯</button></div>
+${edHtml(s.detail,'data-f="detail"',`Detail tugas ${i+1}`,"Tambah detail")}
+<div class="seg">${segHtml(s)}</div><div class="st"><select class="pill" data-a="status" aria-label="Status tugas ${i+1}">${Object.keys(L).map(x=>`<option value="${x}"${x===k?" selected":""}>${L[x]}</option>`).join("")}</select></div>
+${open===s.id?`<div class="act">${i?'<button class="quiet" data-a="up">Naikkan</button>':""}${i<n-1?'<button class="quiet" data-a="down">Turunkan</button>':""}<button class="quiet" data-a="delstep">Hapus tugas</button></div>`:""}</div>`}
+const stepsHtml=j=>j.steps.map((s,i)=>rowHtml(s,i,j.steps.length)).join("");
+const notesHtml=j=>j.notes.map(n=>`<div class="note" data-note="${esc(n.id)}"><time>${esc(nice(n.date))}</time>${edHtml(n.text,'class="ed" data-f="text"',"Isi catatan","Catatan kosong")}<button class="quiet" data-a="delnote">Hapus</button></div>`).join("");
+function drawSum(){const j=jobs[cur],k=jobS(j);$("#sb").innerHTML=j.steps.length?boxes(j):"Belum ada tugas";$("#ss").innerHTML=`<span class="pill" data-s="${k}">${L[k]}</span>`}
+function draw(){drawList();const j=jobs[cur],m=$("#main");if(!j){m.innerHTML='<div class="empty"><h2>Mulai dari satu catatan</h2><p>Tulis judulnya, lalu pecah menjadi tugas 1, 2, 3. Klik kotak progres saat ada kemajuan, dan statusnya terisi sendiri.</p><button class="main" data-a="new">Buat catatan pertama</button></div>';return}
+m.innerHTML=`<label class="day">Tanggal <span class="op">(opsional)</span> <input id="date" type="date" data-p="date" value="${esc(j.date)}"></label><div class="top"><textarea id="name" rows="1" data-p="name" aria-label="Judul catatan" placeholder="Judul catatan">${esc(j.name)}</textarea><button class="quiet" data-a="deljob">Hapus</button></div><div id="save" role="status"></div>
+<div class="sum"><div><b>Progres</b><div class="v" id="sb"></div></div><div><b>Status</b><div class="v" id="ss"></div></div></div>
+<h2>Daftar tugas</h2><div class="row hd" aria-hidden="true"><span>No</span><span>Tugas</span><span>Detail</span><span>Progres</span><span>Status</span></div><div id="steps">${stepsHtml(j)}</div><div class="add"><button class="main" data-a="addstep">+ Tugas</button></div>
+<h2>Catatan</h2><div id="notes">${notesHtml(j)}</div><div class="add">${edHtml("",'id="draft" class="ed box"',"Catatan baru","Tulis catatan hari ini")}<button class="main" data-a="addnote">Simpan</button></div>
+<h2>Gambar dan tulisan tangan</h2><div id="media"></div><div class="add"><button class="main" data-a="pick">+ Gambar</button><button class="main" data-a="ink">+ Tulis tangan</button></div>
+<div class="two"><div><h2>Kendala</h2>${edHtml(j.block,'id="block" class="ed box" data-p="block"',"Kendala","Apa yang menahan, dan siapa yang perlu dihubungi")}</div><div><h2>Rencana selanjutnya</h2>${edHtml(j.next,'id="next" class="ed box" data-p="next"',"Rencana selanjutnya","Yang dikerjakan setelah ini")}</div></div>`;drawSum();saveText();drawMedia()}
+
+const clean=(id,d)=>({name:"",date:"",block:"",next:"",created:0,...structuredClone(d),id,steps:structuredClone(d.steps||[]),notes:structuredClone(d.notes||[]),media:structuredClone(d.media||[])});
+// shortcut: simpan terakhir menang untuk satu pekerjaan utuh; pecah per tugas bila diedit banyak orang sekaligus.
+function touch(id=cur){dirty.add(id);clearTimeout(timers[id]);timers[id]=setTimeout(()=>flush(id),600);saveText()}
+async function flush(id){clearTimeout(timers[id]);if(!db||!ready||busy.has(id)||!dirty.has(id))return;dirty.delete(id);busy.add(id);saveText();let ok=true;
+try{const r=db.doc("projects/"+id);if(jobs[id]){const{id:_,...d}=jobs[id];await r.set(structuredClone(d))}else await r.delete()}catch(e){ok=false;dirty.add(id)}
+busy.delete(id);failed=!ok;saveText();if(ok&&dirty.has(id))flush(id)}
+const flushAll=()=>[...dirty].forEach(flush);
+addEventListener("visibilitychange",()=>document.hidden&&flushAll());
+
+function toast(t,f,ms=8000){undo=f;$("#undo").hidden=!f;$("#toast span").textContent=t;$("#toast").hidden=false;clearTimeout(tt);tt=setTimeout(()=>$("#toast").hidden=true,ms)}
+function newJob(){if(!ready)return;const id=uid();jobs[id]=clean(id,{created:Date.now(),steps:[{id:uid(),name:"",detail:"",level:0,held:false}]});cur=id;open=null;draw();touch(id);$("#name").focus()}
+const redrawSteps=()=>{$("#steps").innerHTML=stepsHtml(jobs[cur]);drawSum();drawList()};
+function patchStep(row,s){const k=stepS(s);row.dataset.s=k;row.querySelector("select").value=k;row.querySelectorAll(".seg button").forEach((b,i)=>{b.classList.toggle("f",i<s.level);b.setAttribute("aria-pressed",i<s.level)});drawSum();drawList();touch()}
+function addStep(after){const j=jobs[cur],s={id:uid(),name:"",detail:"",level:0,held:false},i=after?j.steps.findIndex(x=>x.id===after)+1:j.steps.length;j.steps.splice(i,0,s);redrawSteps();touch();$(`[data-step="${s.id}"] textarea`).focus()}
+
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+if(b.id==="undo"){$("#toast").hidden=true;undo?.();undo=null;return}
+if(b.id==="new")return newJob();
+if(b.dataset.job){cur=b.dataset.job;open=null;draw();return}
+const a=b.dataset.a;if(a==="new")return newJob();if(a==="retry"){failed=false;return flushAll()}
+const j=jobs[cur];if(!a||!j)return;const row=b.closest("[data-step]"),i=row?j.steps.findIndex(s=>s.id===row.dataset.step):-1,s=j.steps[i];
+if(a==="level"&&s){const n=+b.dataset.n;s.level=s.level===n?n-1:n;if(s.level===MAX)s.held=false;patchStep(row,s)}
+if(a==="menu"&&s){open=open===s.id?null:s.id;redrawSteps();$(`[data-step="${s.id}"] [data-a=menu]`).focus()}
+if((a==="up"||a==="down")&&s){const k=i+(a==="up"?-1:1);if(!j.steps[k])return;[j.steps[i],j.steps[k]]=[j.steps[k],s];redrawSteps();touch();$(`[data-step="${s.id}"] [data-a=menu]`).focus()}
+if(a==="delstep"&&s){const id=cur;j.steps.splice(i,1);redrawSteps();touch();toast("Tugas dihapus",()=>{if(!jobs[id])return;jobs[id].steps.splice(i,0,s);cur=id;draw();touch(id)})}
+if(a==="addstep")addStep();if(a==="pick")$("#file").click();if(a==="ink")openPad();if(a==="view")openPad(b.dataset.media);
+if(a==="addnote"){const d=$("#draft"),t=val(d);if(!t)return d.focus();j.notes.unshift({id:uid(),date:today(),text:t});d.innerHTML=linesHtml(parse(""));hist.delete(d);$("#notes").innerHTML=notesHtml(j);touch();d.focus()}
+if(a==="delnote"){const id=cur,k=j.notes.findIndex(n=>n.id===b.closest("[data-note]").dataset.note),n=j.notes[k];if(!n)return;j.notes.splice(k,1);$("#notes").innerHTML=notesHtml(j);touch();toast("Catatan dihapus",()=>{if(!jobs[id])return;jobs[id].notes.splice(k,0,n);cur=id;draw();touch(id)})}
+if(a==="deljob"){const id=cur;delete jobs[id];cur=sorted()[0]?.id??null;draw();touch(id);toast("Catatan dihapus",()=>{jobs[id]=j;cur=id;draw();touch(id)})}});
+document.addEventListener("change",e=>{if(e.target.dataset.a!=="status")return;const row=e.target.closest("[data-step]"),s=jobs[cur]?.steps.find(x=>x.id===row.dataset.step);if(!s)return;const v=e.target.value;s.held=v==="t";if(v==="b")s.level=0;if(v==="s")s.level=MAX;if(v==="p")s.level=Math.min(Math.max(s.level,1),MAX-1);if(v==="t")s.level=Math.min(s.level,MAX-1);patchStep(row,s)});
+document.addEventListener("input",e=>{const t=e.target,j=jobs[cur];if(!j)return;const v=t.matches(".ed")?(edited(t,e),val(t)):t.value;
+if(t.dataset.p){j[t.dataset.p]=v;if(t.dataset.p==="name")drawList();return touch()}
+const f=t.dataset.f;if(!f)return;const r=t.closest("[data-step]"),n=t.closest("[data-note]"),o=r?j.steps.find(x=>x.id===r.dataset.step):j.notes.find(x=>x.id===n?.dataset.note);if(o){o[f]=v;touch()}});
+document.addEventListener("keydown",e=>{if(e.key!=="Enter"||e.shiftKey||e.isComposing)return;if(e.target.id==="name"){e.preventDefault();e.target.blur()}else if(e.target.dataset.f==="name"){e.preventDefault();addStep(e.target.closest("[data-step]").dataset.step)}});
+// Gambar dan tulisan tangan. Tiap gambar tidak pernah ditimpa: hasil coretan disimpan sebagai gambar baru.
+const pics=new Map,okPic=d=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(d||"");
+const mediaHtml=j=>j.media.map((m,i)=>`<button class="thumb" data-a="view" data-media="${esc(m.id)}" aria-label="Buka gambar ${i+1}, ${esc(nice(m.date))}">${pics.get(m.id)?`<img alt="" src="${pics.get(m.id)}">`:`<span>${pics.has(m.id)?"Gambar tidak ditemukan":"Memuat gambar"}</span>`}</button>`).join("");
+let fetching=false;
+async function drawMedia(){const box=$("#media"),j=jobs[cur];if(!box||!j)return;box.innerHTML=mediaHtml(j);if(fetching)return;const need=j.media.map(m=>m.id).filter(id=>!pics.has(id)).slice(0,6);if(!need.length)return;
+fetching=true;try{const got=await window.gambar.ambil(need);need.forEach(id=>pics.set(id,okPic(got[id])?got[id]:""));fetching=false;drawMedia()}catch{fetching=false;box.querySelectorAll("span").forEach(s=>s.textContent="Belum termuat, coba buka lagi")}}
+async function store(job,data,old){const id="g"+uid();await window.gambar.simpan(id,data);pics.set(id,data);const j=jobs[job];if(!j)return;const m={id,date:today()},i=old?j.media.findIndex(x=>x.id===old):-1;if(i<0)j.media.push(m);else j.media[i]=m;touch(job);if(job===cur)drawMedia()}
+const shrink=(src,w,h,max)=>{const k=Math.min(1,max/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(src,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.85)};
+async function addFiles(files){const job=cur;if(!jobs[job])return;let bad=0;for(const f of files){toast("Mengunggah gambar",null,60000);try{const b=await createImageBitmap(f,{imageOrientation:"from-image"});await store(job,shrink(b,b.width,b.height,1600))}catch{bad++}}toast(bad?`${bad} gambar gagal disimpan. Periksa koneksi, atau pakai format JPG/PNG.`:"Gambar tersimpan")}
+$("#file").addEventListener("change",e=>{addFiles([...e.target.files]);e.target.value=""});
+document.addEventListener("paste",e=>{const f=[...e.clipboardData?.files||[]].filter(x=>x.type.startsWith("image/"));if(f.length&&jobs[cur]&&!pad.open){e.preventDefault();e.stopImmediatePropagation();addFiles(f)}},true);
+
+const pad=$("#pad"),bgC=$("#bg"),inkC=$("#ink"),ink=inkC.getContext("2d");
+let strokes=[],now=null,pen={c:"#1d2733",e:false},penSeen=false,edit=null,sure=false,sending=false;
+const say=t=>$("#padmsg").textContent=t;
+function setSure(v){sure=v;$("#padcancel").textContent=v?"Buang coretan?":"Tutup"}
+function seg(s,i){const a=s.p[Math.max(0,i-1)],b=s.p[i];ink.globalCompositeOperation=s.e?"destination-out":"source-over";ink.strokeStyle=s.c;ink.lineCap="round";ink.lineWidth=s.w*(s.e?4:b[2]);ink.beginPath();ink.moveTo(a[0],a[1]);ink.lineTo(b[0],b[1]+(i?0:.01));ink.stroke()}
+function replay(){ink.clearRect(0,0,inkC.width,inkC.height);for(const s of strokes)s.p.forEach((_,i)=>seg(s,i))}
+async function openPad(id){const src=id&&pics.get(id);if(id&&!src)return;edit={job:cur,id};strokes=[];now=null;setSure(false);say("");$("#paddel").hidden=!id;pad.showModal();const r=$("#paper").getBoundingClientRect();let w=Math.round(r.width*2),h=Math.round(r.height*2),im;
+if(src){im=new Image;im.src=src;await im.decode();w=im.naturalWidth;h=im.naturalHeight}else{const k=Math.min(1,2000/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k)}
+for(const c of[bgC,inkC]){c.width=w;c.height=h}const f=Math.min(r.width/w,r.height/h);for(const c of[bgC,inkC]){c.style.width=w*f+"px";c.style.height=h*f+"px"}const x=bgC.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);if(im)x.drawImage(im,0,0)}
+const pt=e=>{const r=inkC.getBoundingClientRect();return[(e.clientX-r.left)*inkC.width/r.width,(e.clientY-r.top)*inkC.height/r.height,e.pointerType==="pen"?.4+e.pressure*1.2:1]};
+inkC.addEventListener("pointerdown",e=>{if(e.pointerType==="pen")penSeen=true;if(now||sending||e.button>0||penSeen&&e.pointerType==="touch")return;e.preventDefault();try{inkC.setPointerCapture(e.pointerId)}catch{}
+now={id:e.pointerId,c:pen.c,e:pen.e,w:+$("#padw").value*inkC.width/inkC.getBoundingClientRect().width,p:[pt(e)]};strokes.push(now);setSure(false);seg(now,0)});
+inkC.addEventListener("pointermove",e=>{if(now?.id!==e.pointerId)return;const a=e.getCoalescedEvents?.()||[];for(const x of a.length?a:[e]){now.p.push(pt(x));seg(now,now.p.length-1)}});
+for(const x of["pointerup","pointercancel"])inkC.addEventListener(x,e=>{if(now?.id===e.pointerId)now=null});
+function closePad(){if(sending)return;if(strokes.length&&!sure)return setSure(true);pad.close()}
+const padUndo=()=>{if(sending)return;now=null;strokes.pop();setSure(false);replay()};
+async function savePad(){if(sending)return;if(!strokes.length)return pad.close();sending=true;say("Menyimpan");try{const c=document.createElement("canvas");c.width=bgC.width;c.height=bgC.height;const x=c.getContext("2d");x.drawImage(bgC,0,0);x.drawImage(inkC,0,0);await store(edit.job,shrink(c,c.width,c.height,2000),edit.id);sending=false;pad.close()}catch{sending=false;say("Belum tersimpan. Periksa koneksi, lalu tekan Simpan lagi.")}}
+pad.addEventListener("cancel",e=>{e.preventDefault();closePad()});
+pad.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){e.preventDefault();padUndo()}});
+pad.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.c||b.id==="padera"){pen=b.dataset.c?{c:b.dataset.c,e:false}:{...pen,e:true};pad.querySelectorAll("[aria-pressed]").forEach(x=>x.setAttribute("aria-pressed",x===b))}
+if(b.id==="padundo")padUndo();if(b.id==="padsave")savePad();if(b.id==="padcancel")closePad();
+if(b.id==="paddel"&&!sending){const{job,id}=edit,j=jobs[job],i=j?j.media.findIndex(m=>m.id===id):-1;pad.close();if(i<0)return;const m=j.media.splice(i,1)[0];touch(job);drawMedia();toast("Gambar dihapus",()=>{if(!jobs[job])return;jobs[job].media.splice(i,0,m);cur=job;draw();touch(job)})}});
+const editing=()=>$("#main").contains(document.activeElement)&&(/TEXTAREA|INPUT|SELECT/.test(document.activeElement.tagName)||document.activeElement.matches(".ed"))||!!($("#draft")&&val($("#draft")));
+document.addEventListener("focusout",()=>setTimeout(()=>{if(stale&&!editing()){stale=false;draw()}},0));
+
+async function boot(saved){
+const msg=t=>{const e=$("#load");if(e)e.textContent=t};
+const slow=setTimeout(()=>msg("Data belum bisa diambil. Halaman ini terus mencoba, jadi periksa koneksimu."),10000);
+db=await window.claude?.use?.("db")??null;
+if(!db){clearTimeout(slow);msg("Penyimpanan tidak tersedia. Muat ulang halaman ini.");return}
+db.collection("projects").onSnapshot(q=>{if(q.metadata.fromCache)return;clearTimeout(slow);
+const first=!ready,seen=new Set,before=JSON.stringify(jobs[cur]);
+for(const d of q.docs){seen.add(d.id);if(!dirty.has(d.id)&&!busy.has(d.id)){const n=clean(d.id,d.data());if(JSON.stringify(n)!==JSON.stringify(jobs[d.id]))jobs[d.id]=n}}
+for(const id in jobs)if(!seen.has(id)&&!dirty.has(id)&&!busy.has(id))delete jobs[id];
+if(first){ready=true;$("#new").disabled=false;for(const[id,v]of saved?.unsaved||[]){if(v)jobs[id]=v;else delete jobs[id];dirty.add(id)}cur=jobs[saved?.cur]?saved.cur:sorted()[0]?.id??null;draw();if(saved?.draft&&$("#draft"))$("#draft").innerHTML=linesHtml(parse(saved.draft));flushAll();return}
+if(!jobs[cur]){cur=sorted()[0]?.id??null;draw()}else if(JSON.stringify(jobs[cur])!==before){if(editing()){stale=true;drawList()}else draw()}else drawList()},
+()=>{clearTimeout(slow);msg("Data tidak bisa dibuka. Muat ulang halaman ini.");if(ready){failed=true;saveText()}})}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({cur,draft:$("#draft")?val($("#draft")):"",unsaved:[...new Set([...dirty,...busy])].map(id=>[id,jobs[id]||null])}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}</script></body></html>
